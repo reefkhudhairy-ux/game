@@ -1,0 +1,183 @@
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    direction: rtl; 
+    background-color: #f0f0f0;
+}
+
+.background-container {
+    background-image: url('./background-image.jpeg'); 
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 10px;
+}
+form{
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+}
+.content-container {
+    background-color: rgba(255, 255, 255, 0.712); 
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 800px; 
+    box-sizing: border-box;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.title { color: #380a57; text-align: center; margin-bottom: 5px; }
+.subtitle { color: #555; text-align: center; margin-bottom: 20px; }
+.welcome { color: #333; text-align: center; margin-top: 15px; }
+.message  { color: #333; text-align: center; margin-top: 5px; }
+
+label {font-size: 60%; margin-right: 20px; display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 35px;
+    margin-right: 20px;
+align-items: center;  
+  border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: 100px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.primary-button {
+    background-color: #380a57;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 20px;
+    width: auto;
+    padding: 10px 30px;
+        margin-left: auto;
+    margin-right: auto;
+    display: block;
+    border-radius: 10ch;
+}
+/* .secondary-button {
+    
+    background-color: #d8baff;
+    color: #380a57;
+    font-weight: bold;
+    margin-bottom: 20px;
+    width: auto;
+    padding: 10px 10px;
+        margin-left: auto;
+                border-radius: 10ch;
+
+192.168.201.110
+} */
+button:hover:not([disabled]) {
+    opacity: 0.9;
+}
+
+.card {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+.sentence-box p {
+    font-size: 1.25em;
+    font-weight: bold;
+    color: #400775;
+    margin: 10px 0;
+            margin-left: auto;
+    margin-right: auto;
+}
+.sentence-text{
+    font-size: 0.90em;
+    font-weight:lighter;
+    color: #000000;
+    margin: 10px 0;
+    margin-left: auto;
+    margin-right: auto;
+}
+.hint-text {
+    color: #82579e;
+    font-size: 0.9em;
+    margin-left: auto;
+    margin-right: auto;
+}
+.recording-area {
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+.recording-status {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.record-button , .secondary-button{
+    width: auto;
+    padding: 10px 20px;
+    background-color: #380a57;
+    color: #ffffff;
+    border: none;
+    font-size: 16px;
+    border-radius: 10ch;
+
+}
+.secondary-button{
+        background-color: #9675ac;
+}
+.action-buttons button {
+    margin: 5px 0;
+}
+
+/* للجوال */
+@media (max-width: 600px) {
+    .content-container {
+        padding: 10px 15px;
+        margin: 30px;
+        border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    width: 80%;
+    max-width: 800px; 
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+    }
+    .primary-button .secondary-button{
+        font-size: 0.9em;
+        padding: 5px 15px;
+    }
+    form {
+    max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    }
+.title { color: #380a57; text-align: center; margin-bottom: 5px;  }
+.subtitle { color: #555; text-align: center; margin-bottom: 20px; }
+.welcome { color: #333; text-align: center; margin-top: 5px;  }
+
+label { display: block; margin-bottom: 12px; font-weight: bold; color: #333; font-size: small;}
+input, select {
+    width: 90%;
+    padding: 12px;
+    margin-bottom: 35px;
+    margin-right: 5px;
+align-items: center;  
+  border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: 100px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+

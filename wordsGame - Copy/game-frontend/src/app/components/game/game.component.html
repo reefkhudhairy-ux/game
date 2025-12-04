@@ -1,0 +1,82 @@
+<div class="background-container">
+  <div class="content-container transparent-white">
+    <h2 class="welcome">مرحبا {{ userName }}</h2>
+
+    <p class="sentence-text">أكمل الجملة بكلمة من لهجتك</p>
+
+    <div class="sentence-box">
+      <p>{{ currentSentence.sentence }}</p>
+    </div>
+
+    <p class="hint-text">تلميح: الكلمة بمعنى {{ currentSentence.hint }}</p>
+
+    <form (ngSubmit)="onSubmit()">
+      <label for="word">الكلمة الناقصة</label>
+      <input
+        type="text"
+        id="word"
+        [(ngModel)]="wordText"
+        name="wordText"
+        required
+      />
+
+      <hr />
+
+      <div class="recording-area">
+        <!-- <p class="recording-status" *ngIf="!isRecording">
+          <span *ngIf="audioBlob">تم التسجيل </span>
+          <span *ngIf="!isRecording && !isRecorded"
+            >اضغط لبدء تسجيل نطق الكلمة</span
+          >
+          <span *ngIf="isRecorded && !isRecording"> تم التسجيل </span>
+        </p> -->
+        <p class="recording-status" *ngIf="!isRecording && isRecorded">
+          تم التسجيل
+        </p>
+        <p class="recording-status" *ngIf="!isRecording && !isRecorded">
+          اضغط لبدء تسجيل نطق الكلمة
+        </p>
+
+        <p class="recording-status" *ngIf="isRecording">جاري التسجيل...</p>
+
+        <button type="button" class="record-button" (click)="toggleRecording()">
+          <span *ngIf="!isRecording">تسجيل صوتي</span>
+          <span *ngIf="isRecording">إيقاف التسجيل</span>
+        </button>
+
+        <div class="action-buttons">
+          <button type="submit" class="secondary-button">التالي</button>
+          <!-- [disabled]="!audioBlob || !wordText" -->
+
+          <!-- <button
+            type="button"
+            (click)="loadNextSentence()"
+            class="secondary-button"
+          >
+            التالي
+          </button> -->
+        </div>
+      </div>
+    </form>
+
+    <div *ngIf="previousAnswers.length > 0" class="previous-Answers">
+      <h2>اجابات سابقة</h2>
+      <div *ngFor="let answer of previousAnswers" class="answerOption">
+        <span class="word-text">{{ answer.wordText }}</span>
+        <button
+          (click)="playAudio(answer.wordAudioUrl)"
+          class="audio-play-button"
+        >
+          نطق الكلمة
+        </button>
+
+        <button
+          (click)="getAudioFromDB(answer.wordText, answer.wordAudioUrl)"
+          class="select-word"
+        >
+          اختيار الكلمة
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

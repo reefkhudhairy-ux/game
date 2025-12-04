@@ -1,0 +1,74 @@
+# version: '3.8'
+
+# services:
+#   mongo:
+#     image: mongo
+#     ports:
+#       - "27017:27017"
+#     volumes:
+#       - "mongo-data:/data/db"
+#     # networks:
+#     #   - app-network
+
+#   backend:
+#     build: 
+#       context: ./game-backend
+#     command: npm run start:dev
+#     volumes:
+#       - ./uploads:/app/uploads
+#     ports:
+#       - "3000:3000"
+#     depends_on:
+#       - mongo
+#     # networks:
+#     #   - app-network
+#     # environment:
+#     #   - MONGO_URI=mongodb://mongo:27017/game
+#   frontend:
+#     build: 
+#       context: ./game-frontend
+#     ports:
+#       - "80:80"
+#     depends_on:
+#       - backend
+#     # networks:
+#     #   - app-network
+
+# volumes:
+#   mongo-data:
+
+version: '3.8'
+
+services:
+  mongo:
+    image: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - "mongo-data:/data/db"
+    environment:
+      MONGO_INITDB_DATABASE: wordsGame
+    restart: always
+
+  backend:
+    build: ./game-backend
+    environment:
+      MONGO_URI: mongodb://mongo:27017/wordsGame
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+    volumes:
+      - ./uploads:/app/uploads
+
+  frontend:
+    build: ./game-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
+

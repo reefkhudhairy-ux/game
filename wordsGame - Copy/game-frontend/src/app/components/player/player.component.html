@@ -1,0 +1,57 @@
+<div class="background-container">
+  <div class="content-container">
+    <h1 class="title">لعبة لهجات السعودية</h1>
+    <p class="subtitle">الرجاء ادخال بياناتك</p>
+    <form (ngSubmit)="onSubmit()">
+      <label for="name">الاسم </label>
+      <input
+        type="text"
+        id="name"
+        [(ngModel)]="playerData.name"
+        name="name"
+        placeholder="أدخل اسمك "
+      />
+
+      <label for="region">المنطقة </label>
+      <select
+        id="region"
+        [(ngModel)]="playerData.region"
+        name="region"
+        required
+      >
+        <option value="" disabled>-- اختر المنطقة --</option>
+        <option value="الرياض">منطقة الرياض</option>
+        <option value="القصيم">منطقة القصيم</option>
+        <option value="مكة المكرمة">منطقة مكة المكرمة</option>
+        <option value="المدينة المنورة">منطقة المدينة المنورة</option>
+        <option value="الشرقية">المنطقة الشرقية</option>
+        <option value="عسير">منطقة عسير</option>
+        <option value="تبوك">منطقة تبوك</option>
+        <option value="حائل">منطقة حائل</option>
+        <option value="الحدود الشمالية">منطقة الحدود الشمالية</option>
+        <option value="جازان">منطقة جازان</option>
+        <option value="نجران">منطقة نجران</option>
+        <option value="الباحة">منطقة الباحة</option>
+        <option value="الجوف">منطقة الجوف</option>
+      </select>
+
+      <label for="city">المدينة أو القرية</label>
+      <input
+        type="text"
+        id="city"
+        [(ngModel)]="playerData.city"
+        name="city"
+        placeholder="اسم المدينة أو القرية"
+        required
+      />
+
+      <button
+        type="submit"
+        class="primary-button"
+        [disabled]="!playerData.region || !playerData.city"
+      >
+        ابدأ اللعب
+      </button>
+    </form>
+  </div>
+</div>
